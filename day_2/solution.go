@@ -5,6 +5,7 @@ import (
 	"jk/aoc-26/helpers/input/paths"
 	read "jk/aoc-26/helpers/input/reading"
 	"log"
+	"slices"
 	"strconv"
 )
 
@@ -30,8 +31,6 @@ func (d Day_2) First() string {
 	path := singlePath
 	traversed := 0
 	for _, char := range commandSheet {
-		fmt.Printf("%s command\n", string(char))
-
 		for i, dest := range path {
 			if dest == char && i != 0 {
 				traversed += i
@@ -43,6 +42,48 @@ func (d Day_2) First() string {
 	return strconv.Itoa(traversed)
 }
 
+func solve(list []string) string {
+	mappings := map[int]int{
+		'r': 6,
+		'o': 1,
+		'y': 2,
+		'g': 3,
+		'b': 4,
+		'v': 5,
+	}
+
+	charSlice := []rune(list[0])
+	slices.SortFunc(charSlice, func(a rune, b rune) int {
+		return mappings[int(b)] - mappings[int(a)]
+	})
+	fmt.Printf("%s command\n", string(charSlice))
+
+	path := singlePath
+	traversed := 0
+	for _, char := range charSlice {
+
+		for i, dest := range path {
+			if dest == char {
+				if i == 0 {
+					traversed += len(singlePath)
+					break
+				}
+				traversed += i
+				path = path[i:] + singlePath
+			}
+		}
+	}
+	return strconv.Itoa(traversed)
+}
+
 func (d Day_2) Second() string {
-	return ""
+	input := read.NewInput(paths.Workdir("day_2/input/first.txt"))
+	list := input.OutputStrList()
+
+	if len(list) != 1 {
+		log.Print("Went wrong on data loading")
+	}
+	//
+
+	return solve(list)
 }
