@@ -1,9 +1,8 @@
 package day_2
 
 import (
-	"fmt"
-	"jk/aoc-26/helpers/input/paths"
-	read "jk/aoc-26/helpers/input/reading"
+	"jk/aoc-26/helpers/go/input/paths"
+	read "jk/aoc-26/helpers/go/input/reading"
 	"log"
 	"slices"
 	"strconv"
@@ -56,7 +55,7 @@ func solve(list []string) string {
 	slices.SortFunc(charSlice, func(a rune, b rune) int {
 		return mappings[int(b)] - mappings[int(a)]
 	})
-	fmt.Printf("%s command\n", string(charSlice))
+	//fmt.Printf("%s command\n", string(charSlice))
 
 	path := singlePath
 	traversed := 0

@@ -1,10 +1,10 @@
 package day_1
 
 import (
-	"fmt"
-	"jk/aoc-26/helpers/input/paths"
-	read "jk/aoc-26/helpers/input/reading"
+	"jk/aoc-26/helpers/go/input/paths"
+	read "jk/aoc-26/helpers/go/input/reading"
 	"slices"
+	"strconv"
 )
 
 type Day_1 struct {
@@ -53,7 +53,7 @@ func (d Day_1) First() string {
 	})
 
 	//fmt.Printf("%d %d %d", a[0].first, a[1].first, a[2].first)
-	return fmt.Sprintf("End result is %d", entries[0].first*entries[1].first*entries[2].first)
+	return strconv.Itoa(entries[0].first * entries[1].first * entries[2].first)
 }
 
 func (d Day_1) Second() string {
@@ -64,5 +64,5 @@ func (d Day_1) Second() string {
 	})
 
 	//fmt.Printf("%d %d %d", entries[0].first, entries[1].first, entries[2].first)
-	return fmt.Sprintf("End result is %d", entries[0].first*entries[1].first*entries[2].first)
+	return strconv.Itoa(entries[0].first * entries[1].first * entries[2].first)
 }
