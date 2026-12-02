@@ -2,6 +2,7 @@ package main
 
 import (
 	"jk/aoc-26/day_1"
+	"jk/aoc-26/day_2"
 	"log"
 )
 
@@ -13,6 +14,7 @@ type Day interface {
 func main() {
 	days := []Day{
 		day_1.NewDay_1(),
+		day_2.NewDay_2(),
 	}
 
 	for i, day := range days {

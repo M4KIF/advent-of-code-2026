@@ -72,3 +72,7 @@ func (i *Input) OutputIntList() []int {
 	}
 	return ints
 }
+
+func (i *Input) OutputStrList() []string {
+	return i.lines
+}
